@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Photo placeholder">
+  <defs>
+    <clipPath id="circleClip"><circle cx="60" cy="60" r="56"/></clipPath>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#772432" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55"/>
+  <g clip-path="url(#circleClip)">
+    <circle cx="60" cy="60" r="56" fill="#e9e1db"/>
+    <circle cx="60" cy="48" r="20" fill="#c7bcb2"/>
+    <path d="M60 70c-24 0-38 14-38 30v16h76V100c0-16-14-30-38-30z" fill="#c7bcb2"/>
+  </g>
+  <circle cx="94" cy="94" r="16" fill="#772432"/>
+  <path d="M87 90.5h2.2l1-1.6h6.6l1 1.6h2.2v9.5H87z" fill="#fbf3f0"/>
+  <circle cx="94" cy="95" r="2.6" fill="#772432"/>
+</svg>
