@@ -205,15 +205,87 @@
       var next = upcoming(events).slice(0, 4);
       home.innerHTML = next.length ? next.map(eventCard).join("") : '<p class="empty-note" data-i18n="content.noEvents">No upcoming events yet.</p>';
     }
-    var full = document.getElementById("events-list");
-    if (full) {
-      var all = upcoming(events);
-      full.innerHTML = all.length ? all.map(eventCard).join("") : '<p class="empty-note" data-i18n="content.noEvents">No upcoming events yet.</p>';
-    }
+    renderCalendar(events);
     var contests = document.getElementById("contest-events");
     if (contests) {
       var c = upcoming(events).filter(function (e) { return slug(e.category) === "contests"; });
       contests.innerHTML = c.length ? c.map(eventCard).join("") : '<p class="empty-note" data-i18n="content.noEvents">No upcoming events yet.</p>';
+    }
+  }
+
+
+  // ---------- month calendar (events.html) ----------
+  var CAL = null; // { y, m, cat }
+  function sameMonth(e, y, m) { var d = parseDate(e.date); return d && d.getFullYear() === y && d.getMonth() === m; }
+  function renderCalendar(events) {
+    var grid = document.getElementById("events-calendar");
+    if (!grid) return;
+    var list = document.getElementById("events-list");
+    var title = document.getElementById("cal-title");
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+
+    if (!CAL) {
+      // Start on this month; if it has no events, jump to the month of the next one.
+      CAL = { y: today.getFullYear(), m: today.getMonth(), cat: "all" };
+      if (!events.some(function (e) { return sameMonth(e, CAL.y, CAL.m); })) {
+        var next = upcoming(events)[0], nd = next && parseDate(next.date);
+        if (nd) { CAL.y = nd.getFullYear(); CAL.m = nd.getMonth(); }
+      }
+      var go = function (delta) {
+        var d = new Date(CAL.y, CAL.m + delta, 1); CAL.y = d.getFullYear(); CAL.m = d.getMonth();
+        renderCalendar(events); refresh();
+      };
+      var prev = document.getElementById("cal-prev"), nxt = document.getElementById("cal-next"), tb = document.getElementById("cal-today");
+      if (prev) prev.onclick = function () { go(-1); };
+      if (nxt) nxt.onclick = function () { go(1); };
+      if (tb) tb.onclick = function () { CAL.y = today.getFullYear(); CAL.m = today.getMonth(); renderCalendar(events); refresh(); };
+      document.querySelectorAll("#event-chips .chip").forEach(function (chip) {
+        chip.onclick = function () {
+          document.querySelectorAll("#event-chips .chip").forEach(function (c) { c.classList.toggle("active", c === chip); });
+          CAL.cat = chip.getAttribute("data-category");
+          renderCalendar(events); refresh();
+        };
+      });
+    }
+
+    var inMonth = events.filter(function (e) {
+      return sameMonth(e, CAL.y, CAL.m) && (CAL.cat === "all" || slug(e.category) === CAL.cat);
+    }).sort(function (a, b) { return ((a.date || "") + (a.start || "")).localeCompare((b.date || "") + (b.start || "")); });
+
+    if (title) {
+      var t = new Date(CAL.y, CAL.m, 1).toLocaleDateString(lang(), { month: "long", year: "numeric" });
+      title.textContent = t.charAt(0).toUpperCase() + t.slice(1);
+    }
+
+    // Week starts on Sunday, as is common across the Americas.
+    var first = new Date(CAL.y, CAL.m, 1);
+    var days = new Date(CAL.y, CAL.m + 1, 0).getDate();
+    var html = '<div class="cal-head">';
+    for (var w = 0; w < 7; w++) {
+      html += "<span>" + esc(new Date(2023, 0, 1 + w).toLocaleDateString(lang(), { weekday: "short" })) + "</span>";
+    }
+    html += '</div><div class="cal-grid">';
+    for (var pad = 0; pad < first.getDay(); pad++) html += '<div class="cal-cell empty"></div>';
+    for (var day = 1; day <= days; day++) {
+      var date = new Date(CAL.y, CAL.m, day);
+      var evs = inMonth.filter(function (e) { return parseDate(e.date).getDate() === day; });
+      var cls = "cal-cell" + (date.getTime() === today.getTime() ? " today" : "") + (date < today ? " past" : "") + (evs.length ? " has-events" : "");
+      html += '<div class="' + cls + '"><span class="cal-day">' + day + "</span>" + evs.map(function (e) {
+        var href = safeUrl(e.link), c = slug(e.category || "district");
+        var label = (e.start ? esc(e.start) + " " : "") + esc(e.title);
+        return href
+          ? '<a class="cal-ev ' + c + '" href="' + esc(href) + '" title="' + esc(e.title) + '">' + label + "</a>"
+          : '<span class="cal-ev ' + c + '" title="' + esc(e.title) + '">' + label + "</span>";
+      }).join("") + "</div>";
+    }
+    var tail = (7 - (first.getDay() + days) % 7) % 7;
+    for (var t2 = 0; t2 < tail; t2++) html += '<div class="cal-cell empty"></div>';
+    html += "</div>";
+    grid.innerHTML = html;
+
+    if (list) {
+      list.innerHTML = inMonth.length ? inMonth.map(eventCard).join("")
+        : '<p class="empty-note" data-i18n="content.noEventsMonth">No events this month.</p>';
     }
   }
 

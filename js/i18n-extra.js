@@ -44,6 +44,9 @@
       "news.shareHint": "Send it to the PR team",
 
       "events.confTitle": "District Conference",
+      "events.today": "Today",
+      "events.monthList": "Events this month",
+      "content.noEventsMonth": "No events this month.",
       "events.confBody": "Dates, agenda and registration will be published here as soon as the district confirms them.",
 
       "clubs.calloutBody2": "Please <a href=\"contact.html\">contact the web team</a> with the updated information. Include the club name and number.",
@@ -137,6 +140,9 @@
       "news.shareHint": "Envíalas al equipo de RR. PP.",
 
       "events.confTitle": "Conferencia del Distrito",
+      "events.today": "Hoy",
+      "events.monthList": "Eventos de este mes",
+      "content.noEventsMonth": "No hay eventos este mes.",
       "events.confBody": "Las fechas, la agenda y la inscripción se publicarán aquí cuando el distrito las confirme.",
 
       "clubs.calloutBody2": "Por favor <a href=\"contact.html\">contacta al equipo web</a> con la información actualizada. Incluye el nombre y número del club.",
@@ -230,6 +236,9 @@
       "news.shareHint": "Envie para a equipe de RP",
 
       "events.confTitle": "Conferência do Distrito",
+      "events.today": "Hoje",
+      "events.monthList": "Eventos deste mês",
+      "content.noEventsMonth": "Não há eventos neste mês.",
       "events.confBody": "Datas, programação e inscrições serão publicadas aqui assim que o distrito as confirmar.",
 
       "clubs.calloutBody2": "Por favor, <a href=\"contact.html\">fale com a equipe web</a> com as informações atualizadas. Inclua o nome e o número do clube.",

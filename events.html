@@ -24,14 +24,25 @@
     <p data-i18n="events.confBody">Dates, agenda and registration will be published here as soon as the district confirms them.</p>
   </div>
 
-  <div class="event-filters" style="margin-top:32px;" data-event-filters="#events-list">
-    <span class="chip active" data-category="all" data-i18n="common.categoryAll">All</span>
-    <span class="chip" data-category="club" data-i18n="common.tagClub">Club</span>
-    <span class="chip" data-category="district" data-i18n="common.tagDistrict">District</span>
-    <span class="chip" data-category="training" data-i18n="events.tagTraining">Training</span>
-    <span class="chip" data-category="contests" data-i18n="events.tagContests">Contests</span>
+  <div class="cal-toolbar">
+    <div class="cal-nav">
+      <button type="button" class="cal-btn" id="cal-prev" aria-label="Previous month">‹</button>
+      <h2 id="cal-title" class="cal-title"></h2>
+      <button type="button" class="cal-btn" id="cal-next" aria-label="Next month">›</button>
+      <button type="button" class="cal-today" id="cal-today" data-i18n="events.today">Today</button>
+    </div>
+    <div class="event-filters" id="event-chips">
+      <button type="button" class="chip active" data-category="all" data-i18n="common.categoryAll">All</button>
+      <button type="button" class="chip" data-category="club" data-i18n="common.tagClub">Club</button>
+      <button type="button" class="chip" data-category="district" data-i18n="common.tagDistrict">District</button>
+      <button type="button" class="chip" data-category="training" data-i18n="events.tagTraining">Training</button>
+      <button type="button" class="chip" data-category="contests" data-i18n="events.tagContests">Contests</button>
+    </div>
   </div>
 
+  <div id="events-calendar" class="calendar"></div>
+
+  <h2 class="block-title" style="margin-top:36px;" data-i18n="events.monthList">Events this month</h2>
   <div id="events-list" class="event-card-list events-grid"></div>
 </section>
 
