@@ -7,43 +7,9 @@
 <link rel="stylesheet" href="css/styles.css">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 </head>
-<body>
+<body data-page="news">
 
-<div class="utility-bar">
-  <div class="wrap">
-    <span data-i18n="util.disclaimer">For the use of Toastmasters members only — District business.</span>
-    <div class="utility-links">
-      <a href="index.html#footer" data-i18n="util.contact">Contact Us</a>
-      <a class="divider-link" href="#" data-i18n="util.leadersOnly">District Leaders Only</a>
-      <span class="lang-switch">
-        <button data-lang="en">EN</button>
-        <button data-lang="es">ES</button>
-        <button data-lang="pt">PT</button>
-      </span>
-    </div>
-  </div>
-</div>
-
-<header class="masthead">
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <img class="logo" src="assets/img/toastmasters-logo.png" alt="Toastmasters International">
-      <span class="brand-text">
-        <span class="name">District 222</span>
-      </span>
-    </a>
-    <button class="nav-toggle" aria-expanded="false" aria-label="Menu">
-      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
-    <nav class="primary-nav">
-      <a href="about.html" data-i18n="nav.about">About</a>
-      <a href="clubs.html" data-i18n="nav.clubs">Clubs</a>
-      <a href="leadership.html" data-i18n="nav.leadership">Leadership</a>
-      <a href="events.html" data-i18n="nav.events">Events</a>
-      <a href="news.html" class="current" data-i18n="nav.news">News &amp; Resources</a>
-    </nav>
-  </div>
-</header>
+<div id="site-header"></div>
 
 <div class="breadcrumb"><div class="wrap"><a href="index.html" data-i18n="common.home">Home</a> / <span data-i18n="nav.news">News &amp; Resources</span></div></div>
 
@@ -53,99 +19,32 @@
 </section>
 
 <section class="wrap section" style="padding-top:24px;">
-  <div class="event-filter-row" style="margin-bottom:28px;">
-    <span data-i18n="common.category">Category</span>
-    <select>
-      <option data-i18n="common.categoryAll">All</option>
-      <option data-i18n="news.cat.district">District</option>
-      <option data-i18n="news.cat.club">Club</option>
-      <option data-i18n="news.cat.contests">Contests</option>
-      <option data-i18n="news.cat.member">Member</option>
-      <option data-i18n="news.cat.officer">Officer</option>
-      <option data-i18n="news.cat.pathways">Pathways</option>
-      <option data-i18n="news.cat.districtBucks">District Bucks</option>
+  <div class="event-filter-row" style="margin-bottom:28px;flex-wrap:wrap;">
+    <span data-i18n="news.typeLabel">Show</span>
+    <select id="news-type">
+      <option value="all" data-i18n="common.categoryAll">All</option>
+      <option value="news" data-i18n="common.tabNews">News</option>
+      <option value="article" data-i18n="common.tabArticles">Articles</option>
+      <option value="resource" data-i18n="common.tabResources">Resources</option>
     </select>
-    <span style="margin-left:20px;" data-i18n="news.sortBy">Sort by</span>
-    <select>
-      <option data-i18n="news.sortDesc">Newest first</option>
-      <option data-i18n="news.sortAsc">Oldest first</option>
+    <span style="margin-left:12px;" data-i18n="common.category">Category</span>
+    <select id="news-category"><option value="all" data-i18n="common.categoryAll">All</option></select>
+    <span style="margin-left:12px;" data-i18n="news.sortBy">Sort by</span>
+    <select id="news-sort">
+      <option value="desc" data-i18n="news.sortDesc">Newest first</option>
+      <option value="asc" data-i18n="news.sortAsc">Oldest first</option>
     </select>
   </div>
 
   <div class="feed-columns" style="margin-top:0;">
-    <div style="display:flex;flex-direction:column;gap:26px;">
-
-      <article class="featured-post" style="grid-template-columns:1fr;">
-        <div class="thumb"><img src="assets/img/photo-tile-placeholder.svg" alt="Photo placeholder"></div>
-        <div>
-          <span class="format-tag in-person" data-i18n="news.cat.district">District</span>
-          <h3 style="margin-top:10px;" data-i18n="home.post1.title">Congratulations to Our Newly Elected 2026–2027 District Officers</h3>
-          <p class="byline"><span data-i18n="common.by">By:</span> <b>Carlos Millones, DTM</b> · <span data-i18n="home.post1.date">Published: Jul 5, 2026</span></p>
-          <p class="excerpt" data-i18n="home.post1.excerpt">We are pleased to announce the election of the District 222 officer team for the 2026–2027 Toastmasters year. Please join us in congratulating the incoming District Director, Division Directors, and the full leadership team…</p>
-        </div>
-      </article>
-
-      <article class="featured-post" style="grid-template-columns:1fr;">
-        <div class="thumb"><img src="assets/img/photo-tile-placeholder.svg" alt="Photo placeholder"></div>
-        <div>
-          <span class="format-tag hybrid" data-i18n="news.cat.club">Club</span>
-          <h3 style="margin-top:10px;" data-i18n="home.post2.title">Three Clubs Reach Triple Crown Status This Year</h3>
-          <p class="byline"><span data-i18n="common.by">By:</span> <b>Nathaly Lobato-de Windt, DTM</b> · <span data-i18n="news.post2.date">Published: Jul 3, 2026</span></p>
-          <p class="excerpt" data-i18n="news.post2.excerpt">Congratulations to the clubs that achieved distinction in membership, education, and leadership across the district this Toastmasters year, including one first-time achiever in Division D.</p>
-        </div>
-      </article>
-
-      <article class="featured-post" style="grid-template-columns:1fr;">
-        <div class="thumb"><img src="assets/img/photo-tile-placeholder.svg" alt="Photo placeholder"></div>
-        <div>
-          <span class="format-tag online" data-i18n="news.cat.contests">Contests</span>
-          <h3 style="margin-top:10px;" data-i18n="home.post3.title">District 222 Speech Contest 2025–2026: Results</h3>
-          <p class="byline"><span data-i18n="common.by">By:</span> <b>Delon Fraser, DTM</b> · <span data-i18n="news.post3.date">Published: Jun 28, 2026</span></p>
-          <p class="excerpt" data-i18n="news.post3.excerpt">Club-level contests ran through January, area and division rounds followed through March, and the district final took place in June. See full results and advance to the next level.</p>
-        </div>
-      </article>
-
-      <article class="featured-post" style="grid-template-columns:1fr;">
-        <div class="thumb"><img src="assets/img/photo-tile-placeholder.svg" alt="Photo placeholder"></div>
-        <div>
-          <span class="format-tag" style="background:var(--surface-line);color:var(--text-muted);" data-i18n="news.cat.pathways">Pathways</span>
-          <h3 style="margin-top:10px;" data-i18n="home.art1.title">How to Complete Pathways Level 1</h3>
-          <p class="byline"><span data-i18n="news.published">Published:</span> Jun 2, 2026</p>
-          <p class="excerpt" data-i18n="news.art1.excerpt">Pathways is an online curriculum that provides a flexible learning experience for Toastmasters members — access videos and projects on your own schedule.</p>
-        </div>
-      </article>
-
-      <article class="featured-post" style="grid-template-columns:1fr;">
-        <div class="thumb"><img src="assets/img/photo-tile-placeholder.svg" alt="Photo placeholder"></div>
-        <div>
-          <span class="format-tag" style="background:var(--surface-line);color:var(--text-muted);" data-i18n="news.cat.club">Club</span>
-          <h3 style="margin-top:10px;" data-i18n="home.art2.title">Want to Start a Club?</h3>
-          <p class="byline"><span data-i18n="news.published">Published:</span> Jun 7, 2026</p>
-          <p class="excerpt" data-i18n="news.art2.excerpt">Starting a new club is a rewarding way to bring the Toastmasters experience to your community or workplace. Here's how the District Growth team can help.</p>
-        </div>
-      </article>
-
-      <article class="featured-post" style="grid-template-columns:1fr;">
-        <div class="thumb"><img src="assets/img/photo-tile-placeholder.svg" alt="Photo placeholder"></div>
-        <div>
-          <span class="format-tag" style="background:var(--surface-line);color:var(--text-muted);" data-i18n="news.cat.general">General</span>
-          <h3 style="margin-top:10px;" data-i18n="home.res1.title">Official Branding Guidelines</h3>
-          <p class="byline"><span data-i18n="news.published">Published:</span> Jun 7, 2026</p>
-          <p class="excerpt" data-i18n="news.res1.excerpt">Everything clubs need to promote, build, and grow using the official Toastmasters brand — logos, templates, and PR tips.</p>
-        </div>
-      </article>
-
-    </div>
-
+    <div id="news-feed" class="news-feed"></div>
     <aside class="sidebar-card">
-      <h4 data-i18n="news.browseTitle">Browse by category</h4>
-      <ul class="popular-list" style="grid-template-columns:1fr;">
-        <li><span class="p-title" data-i18n="news.cat.district">District</span><span class="p-views" data-i18n="news.cat.districtHint">Minutes &amp; agendas</span></li>
-        <li><span class="p-title" data-i18n="news.cat.officer">Officer</span><span class="p-views" data-i18n="news.cat.officerHint">Training &amp; guides</span></li>
-        <li><span class="p-title" data-i18n="news.cat.member">Member</span><span class="p-views" data-i18n="news.cat.memberHint">Orientation</span></li>
-        <li><span class="p-title" data-i18n="news.cat.contests">Contests</span><span class="p-views" data-i18n="news.cat.contestsHint">Rules &amp; forms</span></li>
-        <li><span class="p-title" data-i18n="news.cat.pathways">Pathways</span><span class="p-views" data-i18n="news.cat.pathwaysHint">Education</span></li>
-        <li><span class="p-title" data-i18n="news.cat.districtBucks">District Bucks</span><span class="p-views" data-i18n="news.cat.districtBucksHint">Incentives</span></li>
+      <h4 data-i18n="news.lookingTitle">Looking for something else?</h4>
+      <ul class="popular-list quick-links" style="grid-template-columns:1fr;">
+        <li><a href="education.html"><span class="p-title" data-i18n="footer.pathways">Pathways</span><span class="p-views" data-i18n="home.quick.pathwaysHint">How the education program works</span></a></li>
+        <li><a href="contests.html"><span class="p-title" data-i18n="nav.contests">Contests</span><span class="p-views" data-i18n="home.quick.contestsHint">Contest season and rules</span></a></li>
+        <li><a href="https://www.toastmasters.org/resources/brand-portal" target="_blank" rel="noopener"><span class="p-title" data-i18n="home.quick.brand">Brand resources</span><span class="p-views" data-i18n="home.quick.brandHint">Official logos and templates</span></a></li>
+        <li><a href="contact.html"><span class="p-title" data-i18n="news.shareTitle">Share your club's news</span><span class="p-views" data-i18n="news.shareHint">Send it to the PR team</span></a></li>
       </ul>
     </aside>
   </div>
@@ -164,69 +63,13 @@
   </div>
 </section>
 
-<footer id="footer">
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="brand" href="index.html">
-          <img src="assets/img/toastmasters-logo.png" alt="Toastmasters International">
-          <span class="brand-text"><span class="name">District 222</span></span>
-        </a>
-        <p data-i18n="footer.blurb">Connecting roughly 68 clubs and 1,240 members across the Caribbean, Central and South America.</p>
-      </div>
-      <div class="social-row">
-        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M15 8h2V5h-2c-2 0-3.5 1.3-3.5 3.3V11H9v3h2.5v6h3v-6H17l.5-3h-3V8.6c0-.4.3-.6.5-.6z"/></svg></a>
-        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="4" y="9" width="3" height="10"/><circle cx="5.5" cy="5.5" r="1.5"/><path d="M11 19v-6c0-2 1.2-3 3-3s3 1 3 3v6M11 11v8"/></svg></a>
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r="0.6"/></svg></a>
-        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M11 9.5l4 2.5-4 2.5z" fill="#dfe6ea" stroke="none"/></svg></a>
-      </div>
-    </div>
-    <div class="footer-grid">
-      <div>
-        <h5 data-i18n="footer.about">About</h5>
-        <ul>
-          <li><a href="about.html" data-i18n="footer.aboutDistrict">About District 222</a></li>
-          <li><a href="about.html" data-i18n="footer.aboutTI">Toastmasters International</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5 data-i18n="nav.clubs">Clubs</h5>
-        <ul>
-          <li><a href="clubs.html" data-i18n="footer.findClub">Find a club</a></li>
-          <li><a href="clubs.html" data-i18n="footer.startClub">Start a club</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5 data-i18n="nav.leadership">Leadership</h5>
-        <ul>
-          <li><a href="leadership.html" data-i18n="footer.leadershipTeam">Leadership team</a></li>
-          <li><a href="leadership.html" data-i18n="footer.leadershipOpportunities">Get involved</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5 data-i18n="nav.events">Events</h5>
-        <ul>
-          <li><a href="events.html" data-i18n="footer.calendar">Event calendar</a></li>
-          <li><a href="events.html" data-i18n="footer.conference">District conference</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5 data-i18n="nav.news">News &amp; Resources</h5>
-        <ul>
-          <li><a href="news.html" data-i18n="footer.allNews">All news</a></li>
-          <li><a href="news.html" data-i18n="footer.resources">Resources</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="disclaimer">
-      <p data-i18n="footer.legal">The information on this website is for the sole use of Toastmasters' members, for Toastmasters business only. District 222 operates under license from Toastmasters International.</p>
-      <p>© 2026 District 222 · Toastmasters International</p>
-    </div>
-  </div>
-</footer>
-
-<div class="proposal-badge" data-i18n="util.badge">Visual proposal · not a functional build</div>
+<div id="site-footer"></div>
+<script src="js/config.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/i18n-extra.js"></script>
+<script src="js/layout.js"></script>
+<script src="data/sample-content.js"></script>
+<script src="js/content.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

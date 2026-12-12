@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Publish content — District 222</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+</head>
+<body data-page="admin">
+
+<div id="site-header"></div>
+
+<div class="breadcrumb"><div class="wrap"><a href="index.html">Home</a> / <span>Publish content</span></div></div>
+
+<!-- Admin area for the web team. There is no password on this page by design:
+     the protection is the Google account. Only people invited as editors of the
+     content sheet (or its forms) can change what the site shows. -->
+<section class="wrap page-header">
+  <h1>Publish content</h1>
+  <p class="lede">For the District 222 web team. News, events and clubs live in a Google Sheet.
+    You sign in with your Google account; only invited editors can publish.</p>
+</section>
+
+<section class="wrap section" style="padding-top:16px;">
+  <div id="admin-status" class="callout"></div>
+
+  <div class="admin-actions">
+    <a class="admin-card" id="open-sheet" target="_blank" rel="noopener">
+      <b>Open the content sheet</b><span>Edit or delete anything already published.</span>
+    </a>
+    <a class="admin-card" data-form="news" target="_blank" rel="noopener">
+      <b>Publish a news post</b><span>News, article or resource.</span>
+    </a>
+    <a class="admin-card" data-form="events" target="_blank" rel="noopener">
+      <b>Add an event</b><span>Training, meeting, contest or district event.</span>
+    </a>
+    <a class="admin-card" data-form="clubs" target="_blank" rel="noopener">
+      <b>Add or update a club</b><span>Club finder information.</span>
+    </a>
+  </div>
+
+  <h2 class="block-title" style="margin-top:44px;">Row helper</h2>
+  <p class="note" style="margin-top:0;">Fill in the fields, press <b>Copy row</b>, then paste it into the first empty row of the matching tab (click the first cell, Ctrl+V).</p>
+
+  <div class="tabs" data-tabs="#helperPanels" style="margin-top:20px;">
+    <button class="active" data-tab="news">News post</button>
+    <button data-tab="events">Event</button>
+  </div>
+  <div id="helperPanels">
+    <form class="contact-form admin-form" data-tab-panel="news" data-cols="date,type,category,title,author,summary,image,link">
+      <div class="form-row">
+        <label>Date<input name="date" type="date" required></label>
+        <label>Type<select name="type"><option>News</option><option>Article</option><option>Resource</option></select></label>
+        <label>Category<input name="category" placeholder="District, Contests, Club…"></label>
+      </div>
+      <label>Title<input name="title" required></label>
+      <label>Author<input name="author" placeholder="District PR Team"></label>
+      <label>Summary<textarea name="summary" rows="3" required></textarea></label>
+      <div class="form-row">
+        <label>Image link (optional)<input name="image" type="url" placeholder="https://…"></label>
+        <label>"Read more" link (optional)<input name="link" type="url" placeholder="https://…"></label>
+      </div>
+      <button type="submit" class="btn btn-primary">Copy row</button>
+      <p class="form-status" role="status"></p>
+    </form>
+
+    <form class="contact-form admin-form" data-tab-panel="events" style="display:none;" data-cols="date,start,end,category,title,location,link">
+      <div class="form-row">
+        <label>Date<input name="date" type="date" required></label>
+        <label>Start (optional)<input name="start" type="time"></label>
+        <label>End (optional)<input name="end" type="time"></label>
+      </div>
+      <div class="form-row">
+        <label>Category<select name="category"><option>Club</option><option>District</option><option>Training</option><option>Contests</option></select></label>
+        <label>Location<input name="location" placeholder="Online, or city"></label>
+      </div>
+      <label>Title<input name="title" required></label>
+      <label>Registration or info link (optional)<input name="link" type="url" placeholder="https://…"></label>
+      <button type="submit" class="btn btn-primary">Copy row</button>
+      <p class="form-status" role="status"></p>
+    </form>
+  </div>
+
+  <p class="note" style="margin-top:28px;">Full guide: <code>PUBLISHING.md</code> in the repository.</p>
+</section>
+
+<div id="site-footer"></div>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/i18n-extra.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var cfg = window.D222_CONFIG || {};
+  var forms = cfg.forms || {};
+  var status = document.getElementById("admin-status");
+  var sheetUrl = cfg.sheetId ? "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(cfg.sheetId) + "/edit" : "";
+
+  status.innerHTML = sheetUrl
+    ? "<strong>Sheet connected.</strong><p>Changes appear on the site within a few minutes.</p>"
+    : "<strong>No sheet connected yet.</strong><p>The site is showing sample content. Follow the one-time setup in PUBLISHING.md, then paste the sheet ID in js/config.js.</p>";
+
+  function setCard(el, url) {
+    if (url) { el.href = url; }
+    else { el.removeAttribute("href"); el.classList.add("disabled"); el.setAttribute("aria-disabled", "true"); }
+  }
+  setCard(document.getElementById("open-sheet"), sheetUrl);
+  document.querySelectorAll("[data-form]").forEach(function (el) {
+    var url = forms[el.getAttribute("data-form")] || sheetUrl;
+    setCard(el, url);
+  });
+
+  // Row helper: builds one tab-separated row in the sheet's column order.
+  document.querySelectorAll(".admin-form").forEach(function (form) {
+    var msg = form.querySelector(".form-status");
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (!form.checkValidity()) { msg.textContent = "Please fill in the required fields."; return; }
+      var row = form.getAttribute("data-cols").split(",").map(function (c) {
+        return (form.elements[c] ? form.elements[c].value : "").replace(/[\t\r\n]+/g, " ").trim();
+      }).join("\t");
+      var done = function () { msg.textContent = "Row copied. Paste it into the first empty row of the matching tab."; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(row).then(done, function () { window.prompt("Copy this row:", row); });
+      } else { window.prompt("Copy this row:", row); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
